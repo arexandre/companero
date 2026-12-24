@@ -1,13 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/gabarito";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Compañero",
-  description: "Tu compañero para cuidar tu alimentación.",
+  description: "Seu companheiro leve para acompanhar alimentação, proteínas e hidratação.",
+  applicationName: "Compañero",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
     title: "Compañero"
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
+    ]
   }
 };
 
@@ -15,7 +26,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f5ef"
+  themeColor: "#FAF6F0"
 };
 
 export default function RootLayout({
@@ -24,8 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="pt-BR">
+      <body className="bg-cream-bg font-sans text-ink-primary antialiased">
+        {children}
+      </body>
     </html>
   );
 }

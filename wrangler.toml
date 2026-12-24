@@ -1,5 +1,5 @@
 name = "companero"
-main = "worker.mjs"
+main = ".open-next/worker.js"
 compatibility_date = "2026-12-23"
 compatibility_flags = ["nodejs_compat"]
 
@@ -7,14 +7,18 @@ compatibility_flags = ["nodejs_compat"]
 directory = ".open-next/assets"
 binding = "ASSETS"
 
-# Configure GEMINI_API_KEY as a secret with:
+# Configure secrets before deploying to production:
 # npx wrangler secret put GEMINI_API_KEY
+# npx wrangler secret put APP_PIN_HASH
+# npx wrangler secret put SESSION_SECRET
 
+[[d1_databases]]
+binding = "DB"
+database_name = "companero"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Optional R2 bucket for meal photo thumbnails (MVP uses ephemeral processing by default):
 # [[r2_buckets]]
 # binding = "PHOTOS_BUCKET"
 # bucket_name = "companero-meal-photos"
-
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "companero"
-# database_id = "replace-with-d1-database-id"
