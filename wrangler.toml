@@ -15,7 +15,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "companero"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "aded26aa-5007-4ca8-85dc-d06ccaceb112"
 migrations_dir = "migrations"
 
 # Optional R2 bucket for meal photo thumbnails (MVP uses ephemeral processing by default):
